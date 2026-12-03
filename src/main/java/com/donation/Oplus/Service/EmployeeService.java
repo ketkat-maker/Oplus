@@ -7,3 +7,4 @@ public interface EmployeeService {
     EmployeeDtos.EmployeeResponse createHospitalEmployee(EmployeeDtos.CreateEmployeeRequest request) throws BadRequestException;
 
 }
+
