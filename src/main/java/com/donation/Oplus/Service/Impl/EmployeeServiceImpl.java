@@ -100,6 +100,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .permissions(finalPermissions)
                 .build();
 
+
         Employee savedEmployee = employeeRepository.save(employee);
 
         return getEmployeeResponse(savedEmployee);
