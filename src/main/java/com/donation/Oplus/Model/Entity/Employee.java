@@ -1,13 +1,18 @@
 package com.donation.Oplus.Model.Entity;
 
+import com.donation.Oplus.Model.Enums.Permission;
 import com.donation.Oplus.Model.Enums.ROLE;
 import com.donation.Oplus.common.NanoId;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "employees", schema = "core_schema")
@@ -19,7 +24,7 @@ import java.time.Instant;
 public class Employee {
     @Id
     @NanoId
-    @Column(name = "employee_id", length = 12, updatable = false, nullable=false)
+    @Column(name = "employee_id", length = 12, updatable = false, nullable = false)
     private String employeeId;
 
     @Column(name = "employee_code", length = 20, unique = true, nullable = false, updatable = false)
@@ -58,8 +63,13 @@ public class Employee {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+    @Builder.Default
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "permissions", columnDefinition = "text[]", nullable = false)
+    private Set<Permission> permissions = new HashSet<>();
+
     @PrePersist
-    public void onCreated(){
+    public void onCreated() {
         this.createdAt = Instant.now();
         this.updatedAt = Instant.now();
 

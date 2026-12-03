@@ -14,6 +14,7 @@ public class NanoIdGenerator implements BeforeExecutionGenerator {
     public NanoIdGenerator(NanoId annotation) {
         this.size = annotation.size();
     }
+
     @Override
     public Object generate(SharedSessionContractImplementor session,
                            Object owner,

@@ -2,6 +2,7 @@ package com.donation.Oplus.common;
 
 
 import org.hibernate.annotations.IdGeneratorType;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

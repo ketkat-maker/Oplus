@@ -1,12 +1,15 @@
 package com.donation.Oplus.Model.Dtos;
 
+import com.donation.Oplus.Model.Enums.Permission;
 import com.donation.Oplus.Model.Enums.ROLE;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-public record EmployeeDtos (){
+import java.util.Set;
+
+public record EmployeeDtos() {
     public record CreateEmployeeRequest(
             @NotNull(message = "First name is required")
             String firstName,
@@ -25,13 +28,23 @@ public record EmployeeDtos (){
             @NotNull(message = "Institution code is required")
             String institutionCode,
             @NotNull(message = "Role is required")
-            ROLE role
+            ROLE role,
+            Set<Permission> permissions
     ) {
     }
+
     public record UpdateEmployeeRequest(
+            String firstName,
+            String lastName,
+            @Email(message = "Email is required")
+            String email,
+            String phone,
+            String institutionCode,
+            ROLE role
 
+    ) {
+    }
 
-    ){}
     public record EmployeeResponse(
             String employeeId,
             String employeeCode,
@@ -40,7 +53,7 @@ public record EmployeeDtos (){
             String phone,
             String nationalId,
             String institutionId,
-            ROLE role
-    ) {
+            ROLE role,
+            Set<Permission> permissions) {
     }
 }

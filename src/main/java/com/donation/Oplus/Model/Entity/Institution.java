@@ -46,8 +46,9 @@ public class Institution {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
     @PrePersist
-    public void onCreated(){
+    public void onCreated() {
         this.createdAt = Instant.now();
         this.updatedAt = Instant.now();
 

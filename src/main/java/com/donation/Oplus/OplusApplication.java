@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class OplusApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(OplusApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(OplusApplication.class, args);
+    }
 
 }
