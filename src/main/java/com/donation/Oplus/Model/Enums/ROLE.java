@@ -2,7 +2,10 @@ package com.donation.Oplus.Model.Enums;
 
 import lombok.Getter;
 
+import java.util.Arrays;
 import java.util.Set;
+import java.util.stream.Collectors;
+
 import static com.donation.Oplus.Model.Enums.Permission.*;
 
 @Getter
@@ -12,7 +15,7 @@ public enum ROLE {
     GOVERNORATE_ADMIN(
             AccountTier.GOVERNORATE_ADMIN,
             false,
-            Set.of(Permission.values())
+            allOperationalPermissions()
     ),
 
     // 2. مدير مستشفى
@@ -87,12 +90,18 @@ public enum ROLE {
     REPORT_ANALYST(
             AccountTier.STAFF,
             true,
-            Set.of(
-                    P_12_VIEW_REPORTS_AND_FORECASTS
-            )
+            Set.of(P_12_VIEW_REPORTS_AND_FORECASTS)
+    ),
+
+    // 9. مدير النظام
+    SYSTEM_ADMIN(
+            AccountTier.SYSTEM_ADMIN,
+            false,
+            Set.of(CREATE_AND_MANAGE_SYSTEM_ACCOUNTS)
     );
 
     public enum AccountTier {
+        SYSTEM_ADMIN,
         GOVERNORATE_ADMIN,
         HOSPITAL_MANAGER,
         STAFF
@@ -108,15 +117,30 @@ public enum ROLE {
         this.defaultPermissions = defaultPermissions;
     }
 
-    // ميثود لمعرفة هل الدور ده مسموح في مستشفى بدون بنك دم (Hospital B)
+    // كل الصلاحيات التشغيلية (من غير صلاحية إدارة حسابات النظام)
+    private static Set<Permission> allOperationalPermissions() {
+        return Arrays.stream(Permission.values())
+                .filter(p -> p != CREATE_AND_MANAGE_SYSTEM_ACCOUNTS)
+                .collect(Collectors.toUnmodifiableSet());
+    }
+
+    // هل الدور ده مسموح في مستشفى بدون بنك دم (Hospital B)
     public boolean isAllowedInHospitalWithoutBloodBank() {
         return defaultPermissions.stream().noneMatch(Permission::isBloodBankOnly);
     }
 
-    // ترجع الصلاحيات الافتراضية الذكية حسب نوع المؤسسة (خاصة لمدير المستشفى)
+    // هل الدور مسموح في نوع المؤسسة دي
+    public boolean isAllowedIn(InstitutionType institutionType) {
+        if (institutionType == InstitutionType.HOSPITAL_WITHOUT_BLOOD_BANK) {
+            return isAllowedInHospitalWithoutBloodBank();
+        }
+        return true;
+    }
+
+    // الصلاحيات الافتراضية حسب نوع المؤسسة (خاصة لمدير المستشفى)
     public Set<Permission> resolveDefaultPermissions(InstitutionType institutionType) {
         if (this == HOSPITAL_MANAGER && institutionType != InstitutionType.HOSPITAL_WITHOUT_BLOOD_BANK) {
-            return Set.of(Permission.values()); // مدير مستشفى ببنك دم ياخد كل الصلاحيات
+            return allOperationalPermissions(); // مدير مستشفى ببنك دم ياخد كل الصلاحيات التشغيلية
         }
         return this.defaultPermissions;
     }

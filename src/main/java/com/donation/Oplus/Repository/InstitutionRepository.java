@@ -16,5 +16,4 @@ public interface InstitutionRepository extends JpaRepository<Institution, String
 
     Optional<Institution> findByInstitutionCode(String s);
 
-    boolean existsByNationalIdAndInstitution_InstitutionCode(@Pattern(regexp = "\\d{14}", message = "National ID must be 14 digits") String s, @NotNull(message = "Institution code is required") String s1);
 }

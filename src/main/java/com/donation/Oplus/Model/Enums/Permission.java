@@ -6,6 +6,7 @@ import java.util.Set;
 
 @Getter
 public enum Permission {
+    CREATE_AND_MANAGE_SYSTEM_ACCOUNTS(false),
     P_01_VERIFY_DONOR_ACCOUNTS(false),
     P_02_CREATE_EDIT_BLOOD_REQUESTS(false),
     P_03_REVIEW_APPROVE_BLOOD_REQUESTS(false),

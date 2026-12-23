@@ -27,4 +27,6 @@ public class CodeGeneratorService {
         }
         return String.format("%s-%05d", prefix, nextVal);
     }
+
+
 }
