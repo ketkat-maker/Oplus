@@ -25,6 +25,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
             SELECT CASE
                 WHEN e.nationalId = :nationalId THEN 'NATIONAL_ID'
                 WHEN LOWER(e.email) = :email THEN 'EMAIL'
+        
                 ELSE 'PHONE'
             END
             FROM Employee e
